@@ -1,0 +1,53 @@
+.heroSection {
+  padding: 128px 32px;
+  margin-bottom: 24px;
+}
+
+.heroContainer{
+  max-width: 50%;
+  margin: 0px 25px;
+}
+
+.actionButtons{
+  display: flex;
+  gap: 24px;
+  margin-top: 40px;
+}
+
+.actionButtons button{
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 44px;
+  padding: 0 22px;
+  margin: 0;
+  border: 1px solid var(--bg-primary);
+  border-radius: 16px;
+  font: inherit;
+  cursor: pointer;
+}
+
+.btnGoToShop{
+  background-color: var(--bg-primary);
+  color: white;
+}
+
+.btnGoToShop:hover{
+  background-color: #9e6848c9;
+}
+
+.btnGoToCode{
+  color: var(--bg-primary);
+  background-color: white;
+}
+
+.btnGoToCode:hover{
+  background-color: #8382811c;
+}
+
+.actionButtons svg{
+  width: 18px;
+  height: 18px;
+  flex-shrink: 0;
+}

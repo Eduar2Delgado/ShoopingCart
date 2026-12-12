@@ -2,7 +2,7 @@
   --text: #6b6375;
   --text-h: #08060d;
   --bg: #f5f1ea;
-  --border: #e5e4e7;
+  --border: #9e6848;
   --code-bg: #f4f3ec;
   --accent: #aa3bff;
   --accent-bg: rgba(170, 59, 255, 0.1);
@@ -16,6 +16,7 @@
   --mono: ui-monospace, Consolas, monospace;
 
   --border-navBar: 12px;
+  --bg-primary: #9e6848;
 
   font: 18px/145% var(--sans);
   letter-spacing: 0.18px;
