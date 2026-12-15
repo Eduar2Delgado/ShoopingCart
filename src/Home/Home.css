@@ -14,7 +14,7 @@
   margin-top: 40px;
 }
 
-.actionButtons button{
+.actionButtons .NavLink{
   display: flex;
   align-items: center;
   justify-content: center;
@@ -26,6 +26,7 @@
   border-radius: 16px;
   font: inherit;
   cursor: pointer;
+  text-decoration: none;
 }
 
 .btnGoToShop{
