@@ -1,7 +1,7 @@
 import { useState } from 'react'
 
 import './App.css'
-import { Home } from './Home/Home.jsx'
+import Home from './Home/Home.jsx'
 
 function App() {
 

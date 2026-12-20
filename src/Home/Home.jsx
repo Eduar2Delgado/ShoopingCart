@@ -1,14 +1,12 @@
 import { useState } from 'react'
 
 import './Home.css'
-import { NavBar } from '../Navbar/Navbar.jsx'
 import { Link } from 'react-router-dom'
 
-export function Home() {
+function Home() {
 
   return (
     <>
-      <NavBar />
       <section className='heroSection'>
         <div className='heroContainer'>
           <div className='heroText'>
@@ -33,3 +31,4 @@ export function Home() {
   )
 }
 
+export default Home
