@@ -4,6 +4,8 @@ import { BrowserRouter, Routes, Route } from 'react-router-dom'
 import './index.css'
 import Home from './/Home/Home.jsx'
 import Shop from './Shop/Shop.jsx'
+import Cart from './Cart/Cart.jsx'
+
 import { NavBar } from './Navbar/Navbar.jsx'
 
 createRoot(document.getElementById('root')).render(
@@ -13,6 +15,7 @@ createRoot(document.getElementById('root')).render(
       <Routes>
         <Route path="/" element={<Home />} />
         <Route path="/shop" element={<Shop />} />
+        <Route path="/cart" element={<Cart />} />
 
       </Routes>
     </BrowserRouter>
