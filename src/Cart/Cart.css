@@ -50,3 +50,149 @@
     border-radius: 16px;
 
 }
+
+.cart-Container{
+    padding: 4rem 6rem;
+}
+
+.cart-Header h1{
+  color: #000;
+  font-weight: 600;
+  font-synthesis: weight;
+  font-size: 36px;
+  margin: 0;
+
+}
+
+.cart-Header{
+    display: flex;
+    padding-bottom: 2rem;
+    align-items: baseline;
+    gap: 0.5rem;
+    border-bottom: 2px solid #e8e3d8;
+}
+
+.cart-Items{
+    margin: 2rem 0 0 0;
+    display: grid;
+    grid-template-columns: 160px minmax(0, 1fr) max-content;
+    grid-template-areas: "image details price";
+    gap: 1.5rem;
+    border-bottom: 2px solid #e8e3d8;
+    padding-bottom: 1rem;
+}
+
+.imgCart {
+  grid-area: image;
+  position: relative;
+  width: 160px;
+  height: 160px;
+  overflow: hidden;
+  background-color: rgb(112 92 48 / .15);
+  border-radius: 16px;
+}
+
+.imgCart img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  padding: 1rem;
+  box-sizing: border-box;
+  object-fit: contain;
+}
+
+.cart-ItemDetails {
+  grid-area: details;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 1rem;
+  min-width: 0;
+}
+
+.typeClotheCart {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0.25rem 0.5rem;
+  border-radius: 10px;
+  color: #514b41;
+  background-color: #e8e3d8;
+  font-size: 12px;
+  line-height: 1.2;
+  text-transform: uppercase;
+}
+
+.typeClotheCart p {
+  margin: 0;
+}
+
+.item-Title h2,
+.cart-PriceDetails h2 {
+  margin: 0;
+  font-size: 24px;
+}
+
+.cart-PriceDetails {
+  display: grid;
+  grid-area: price;
+  justify-self: end;
+}
+
+.cart-PriceDetails p{
+    font-size: 14px;
+    margin-left: 2px;
+}
+
+.cart-DeleteItem{
+    align-content: end;
+}
+
+.cart-DeleteBtn{
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    padding: 0;
+    background-color: transparent;
+    border: none;
+    color: var(--text);
+    font: inherit;
+    font-size: 12px;
+    cursor: pointer;
+}
+
+.cart-DeleteBtn:hover{
+    color: red;
+}
+
+
+@media (max-width: 900px) {
+  .cart-Container {
+    padding: 3rem 2rem;
+  }
+
+  .cart-Items {
+    grid-template-columns: 160px minmax(0, 1fr);
+    grid-template-areas:
+      "image details"
+      "price price";
+    gap: 1rem;
+  }
+}
+
+@media (max-width: 560px) {
+  .cart-Container {
+    padding: 2rem 1rem;
+  }
+
+  .cart-Items {
+    grid-template-columns: 160px minmax(0, 1fr);
+    grid-template-areas:
+      "image image"
+      "details details"
+      "price price";
+  }
+}
+
+
+

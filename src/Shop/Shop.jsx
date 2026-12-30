@@ -1,5 +1,6 @@
 import { useState, useEffect } from 'react'
 import getProducts from '../Api/products.js';
+import { useCart } from '../Cart/CartContext.jsx'; 
 
 import './Shop.css'
 
@@ -105,6 +106,7 @@ function ProductCard({ item }){
     const [quantity, setQuantity] = useState(1);
     const incrementar = () => setQuantity(q => q + 1);
     const disminuir = () => setQuantity(q =>  Math.max(1,q - 1));
+    const { addToCart } = useCart();
 
     return(
         <div className='productCard' key={item.id}>
@@ -136,7 +138,8 @@ function ProductCard({ item }){
                                 <line x1="12" y1="5" x2="12" y2="19"></line><line x1="5" y1="12" x2="19" y2="12"></line></svg>
                         </button>
                     </div>
-                    <button type="button" aria-label="Comprar" className='btnShop'>
+                    <button type="button" aria-label="Comprar" className='btnShop'
+                        onClick={() => addToCart(item, quantity)}>
                         <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24"
                             fill="none" stroke="#ffffff" strokeWidth="2" strokeLinecap="round"
                             strokeLinejoin="round">

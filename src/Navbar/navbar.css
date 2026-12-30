@@ -26,6 +26,7 @@ header{
 }
 
 .navBarItem{
+    display: inline-flex;
     position: relative;
     transition: transform 180ms ease;
 }
@@ -40,7 +41,7 @@ header{
     width: 24px;
     height: 2px;
     position: absolute;
-    bottom: -10px;
+    bottom: -20px;
     left: 50%;
     transform: translateX(-50%) scaleX(0);
     transform-origin: center;
