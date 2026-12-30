@@ -63,7 +63,7 @@ function CartWithItems({ items, onRemove })
               </div>
               <div className="cart-PriceDetails">
                   <div className='cart-PriceAmount'>
-                    <h2>{item.price} €</h2>
+                    <h2>{(Number(item.price) * item.quantity).toFixed(2)} €</h2>
                     <p>{item.quantity} x {item.price} €</p>
                   </div>
                   <div className='cart-DeleteItem'>

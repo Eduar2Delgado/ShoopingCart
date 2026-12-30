@@ -1,4 +1,4 @@
-import { useState, useEffect } from 'react'
+import { useState, useEffect, useRef } from 'react'
 import getProducts from '../Api/products.js';
 import { useCart } from '../Cart/CartContext.jsx'; 
 
@@ -104,9 +104,31 @@ function Shop() {
 
 function ProductCard({ item }){
     const [quantity, setQuantity] = useState(1);
+    const [isAdded, setIsAdded] = useState(false);
+    const resetAddedTimeout = useRef(null);
     const incrementar = () => setQuantity(q => q + 1);
     const disminuir = () => setQuantity(q =>  Math.max(1,q - 1));
     const { addToCart } = useCart();
+
+    useEffect(() => () => {
+        if (resetAddedTimeout.current !== null) {
+            clearTimeout(resetAddedTimeout.current);
+        }
+    }, []);
+
+    const handleAddToCart = () => {
+        addToCart(item, quantity);
+        setIsAdded(true);
+
+        if (resetAddedTimeout.current !== null) {
+            clearTimeout(resetAddedTimeout.current);
+        }
+
+        resetAddedTimeout.current = setTimeout(() => {
+            setIsAdded(false);
+            resetAddedTimeout.current = null;
+        }, 2000);
+    };
 
     return(
         <div className='productCard' key={item.id}>
@@ -138,13 +160,25 @@ function ProductCard({ item }){
                                 <line x1="12" y1="5" x2="12" y2="19"></line><line x1="5" y1="12" x2="19" y2="12"></line></svg>
                         </button>
                     </div>
-                    <button type="button" aria-label="Comprar" className='btnShop'
-                        onClick={() => addToCart(item, quantity)}>
-                        <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24"
-                            fill="none" stroke="#ffffff" strokeWidth="2" strokeLinecap="round"
-                            strokeLinejoin="round">
-                            <circle cx="10" cy="20.5" r="1" /><circle cx="18" cy="20.5" r="1" />
-                            <path d="M2.5 2.5h3l2.7 12.4a2 2 0 0 0 2 1.6h7.7a2 2 0 0 0 2-1.6l1.6-8.4H7.1" /></svg>
+                    <button
+                        type="button"
+                        aria-label={isAdded ? 'Añadido al carrito' : 'Añadir al carrito'}
+                        className={isAdded ? 'btnAdded' : 'btnShop'}
+                        onClick={handleAddToCart}
+                    >
+                        {isAdded ? (
+                            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none"
+                                stroke="#ffffff" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+                                <polyline points="20 6 9 17 4 12"></polyline>
+                            </svg>
+                        ) : (
+                            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none"
+                                stroke="#ffffff" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+                                <circle cx="10" cy="20.5" r="1" />
+                                <circle cx="18" cy="20.5" r="1" />
+                                <path d="M2.5 2.5h3l2.7 12.4a2 2 0 0 0 2 1.6h7.7a2 2 0 0 0 2-1.6l1.6-8.4H7.1" />
+                            </svg>
+                        )}
                     </button>
                 </div>
             </div>
